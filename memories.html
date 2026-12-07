@@ -5,7 +5,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#e8b8cc">
+<meta name="description" content="Memories | Nelian's World">
 <title>Memories | Nelian 💗</title>
+
+<!-- SHARED NAVIGATION CSS -->
+<link rel="stylesheet" href="navigation.css">
 
 <style>
 * {
@@ -27,15 +31,15 @@ body {
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
-    padding-bottom: 90px;
+    padding-bottom: 100px;
 }
 
 /* MAIN LAYOUT */
 
 .container {
-    max-width: 850px;
-    margin: 25px auto;
-    padding: 0 18px;
+    width: 92%;
+    max-width: 500px;
+    margin: 20px auto 30px;
 }
 
 /* MAIN CONTENT */
@@ -43,7 +47,7 @@ body {
 .content-card {
     background: white;
     border-radius: 18px;
-    padding: 25px;
+    padding: 14px;
     min-height: 550px;
     box-shadow: 0 3px 15px #00000008;
     display: flex;
@@ -52,7 +56,7 @@ body {
 
 .notice {
     flex: 1;
-    min-height: 480px;
+    min-height: 500px;
     background: linear-gradient(
         135deg,
         #e8b8cc,
@@ -61,7 +65,8 @@ body {
     );
     border: 1px solid #d69bb5;
     border-radius: 18px;
-    padding: 35px 25px;
+    padding: 30px 18px;
+
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -69,11 +74,16 @@ body {
     text-align: center;
 }
 
+/* NOTICE ICON */
+
 .notice-icon {
-    font-size: 65px;
-    margin-bottom: 20px;
+    font-size: 58px;
+    line-height: 1;
+    margin-bottom: 22px;
     filter: grayscale(15%);
 }
+
+/* STATUS */
 
 .status {
     background: #a94370;
@@ -86,18 +96,23 @@ body {
     margin-bottom: 18px;
 }
 
+/* TEXT */
+
 .notice h1 {
     color: #873454;
-    font-size: 29px;
+    font-size: 25px;
+    line-height: 1.3;
     margin-bottom: 15px;
 }
 
 .notice p {
     color: #684253;
-    font-size: 14px;
+    font-size: 13px;
     line-height: 1.8;
-    max-width: 420px;
+    max-width: 350px;
 }
+
+/* BACK HOME BUTTON */
 
 .back-home {
     display: inline-block;
@@ -109,7 +124,7 @@ body {
     border-radius: 25px;
     font-size: 13px;
     font-weight: bold;
-    transition: 0.2s;
+    transition: .25s ease;
 }
 
 .back-home:hover {
@@ -117,143 +132,38 @@ body {
     transform: translateY(-2px);
 }
 
+.back-home:active {
+    transform: scale(.96);
+}
+
+/* SIGNATURE */
+
 .signature {
     text-align: center;
     margin-top: 22px;
     color: var(--muted);
-    font-size: 13px;
+    font-size: 12px;
+    line-height: 1.7;
 }
 
-/* DESKTOP NAVIGATION */
+/* SMALL SCREEN ADJUSTMENT */
 
-.menu {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 20px;
-}
-
-.menu a {
-    text-decoration: none;
-    color: #777;
-    background: white;
-    padding: 13px 25px;
-    border-radius: 12px;
-    font-size: 14px;
-    transition: 0.2s;
-}
-
-.menu a:hover,
-.menu a.active {
-    background: var(--soft);
-    color: var(--pink);
-}
-
-/* BOTTOM NAVIGATION */
-
-.bottom-nav {
-    display: none;
-}
-
-/* MOBILE RESPONSIVE */
-
-@media(max-width: 700px) {
+@media (max-width: 350px) {
 
     .container {
-        margin: 15px auto 100px;
-        padding: 0 12px;
-    }
-
-    .menu {
-        display: none;
-    }
-
-    .content-card {
-        padding: 12px;
-        min-height: 550px;
+        width: 94%;
     }
 
     .notice {
-        min-height: 500px;
-        padding: 25px 15px;
-    }
-
-    .notice-icon {
-        font-size: 55px;
+        padding: 25px 12px;
     }
 
     .notice h1 {
-        font-size: 24px;
+        font-size: 22px;
     }
 
     .notice p {
-        font-size: 13px;
-    }
-
-    /* SAME FLOATING NAVIGATION AS HOMEPAGE */
-
-    .bottom-nav {
-        display: flex;
-        position: fixed;
-        left: 50%;
-        bottom: calc(12px + env(safe-area-inset-bottom));
-        transform: translateX(-50%);
-        width: min(270px, 85%);
-        min-height: 58px;
-        padding: 6px 9px;
-        background: rgba(255, 255, 255, .94);
-        backdrop-filter: blur(15px);
-        -webkit-backdrop-filter: blur(15px);
-        border: 1px solid #f7dce8;
-        border-radius: 22px;
-        box-shadow: 0 5px 22px rgba(219, 133, 171, .18);
-        justify-content: space-around;
-        align-items: center;
-        gap: 5px;
-        z-index: 9999;
-    }
-
-    .bottom-nav a {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 2px;
-        padding: 5px 3px;
-        border-radius: 14px;
-        color: #b5a1ad;
-        text-decoration: none;
-        font-size: 9px;
-        font-weight: 600;
-        transition: .2s ease;
-        -webkit-tap-highlight-color: transparent;
-    }
-
-    .bottom-nav span {
-        width: 28px;
-        height: 25px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 18px;
-        border-radius: 10px;
-        transition: .2s ease;
-    }
-
-    .bottom-nav a.active {
-        color: #ed6fa6;
-        background: #fff0f6;
-    }
-
-    .bottom-nav a.active span {
-        background: #ffffff;
-        box-shadow: 0 2px 7px rgba(244, 119, 173, .12);
-        transform: translateY(-1px);
-    }
-
-    .bottom-nav a:active {
-        transform: scale(.94);
+        font-size: 12px;
     }
 }
 </style>
@@ -262,14 +172,6 @@ body {
 <body>
 
 <div class="container">
-
-    <!-- DESKTOP NAVIGATION -->
-
-    <nav class="menu">
-        <a href="../index.html">🏠 Home</a>
-        <a href="../games/index.html">🎮 Games</a>
-        <a class="active" href="index.html">♡ Memories</a>
-    </nav>
 
     <!-- MAIN CONTENT -->
 
@@ -292,14 +194,15 @@ body {
                 Something special is waiting for you here! 💗
             </p>
 
-            <a href="../index.html" class="back-home">
+            <a href="homepage.html" class="back-home">
                 Back to Home ♡
             </a>
 
         </section>
 
         <div class="signature">
-            Made with love, just for you. ♡<br>
+            Made with love, just for you. ♡
+            <br>
             — Rodnie
         </div>
 
@@ -307,26 +210,8 @@ body {
 
 </div>
 
-<!-- MOBILE BOTTOM NAVIGATION -->
-
-<nav class="bottom-nav">
-
-    <a href="../index.html">
-        <span>⌂</span>
-        Home
-    </a>
-
-    <a href="games.html">
-        <span>🎮</span>
-        Games
-    </a>
-
-    <a class="active" href="index.html">
-        <span>♡</span>
-        Memories
-    </a>
-
-</nav>
+<!-- SHARED BOTTOM NAVIGATION -->
+<script src="navigation.js"></script>
 
 </body>
 </html>

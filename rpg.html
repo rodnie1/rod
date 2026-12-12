@@ -1475,7 +1475,7 @@ e.cooldown-=dt;
 const range=e.isDog?1.55:e.type==="crawler"?1.1:e.type==="sword"?1.65:1.25;
 
 if(d<range&&e.cooldown<=0){
-player.hp=Math.max(0,player.hp-e.damage);
+player.hp=Math.max(0,player.hp-e.damage*0.5);
 e.cooldown=e.isDog?.9:1;
 
 showBloodDamage();
